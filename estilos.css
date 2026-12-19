@@ -1443,13 +1443,6 @@ html.js-reveal .aparecer.visible {
   }
 }
 
-/* Especificaciones debajo del carrusel del modal "primer contenido" */
-.modal-gestion__especificaciones {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-borde);
-}
-
 .modal-gestion__carrusel-descripcion strong {
   color: var(--color-texto);
   font-weight: 600;
@@ -1458,4 +1451,13 @@ html.js-reveal .aparecer.visible {
 .modal-gestion__carrusel-ampliar {
   display: block;
   cursor: zoom-in;
+}
+
+.modal-gestion__carrusel-nota {
+  display: block;
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--color-acento);
+  border-radius: 0 var(--radio-enlace) var(--radio-enlace) 0;
+  background: var(--color-input);
 }
