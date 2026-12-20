@@ -1461,3 +1461,78 @@ html.js-reveal .aparecer.visible {
   border-radius: 0 var(--radio-enlace) var(--radio-enlace) 0;
   background: var(--color-input);
 }
+
+/* ── Opciones dentro de un modal (pestañas) ──────────────────
+   "Mostrá tu primer contenido": elegir entre contenido listo
+   o crear con plantillas predefinidas. */
+.modal-gestion__opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.65rem 0 1rem;
+}
+
+.modal-gestion__opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radio-enlace);
+  border: 1px solid var(--color-borde);
+  background: var(--color-input);
+  color: var(--color-texto-suave);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transicion), background var(--transicion), color var(--transicion);
+}
+
+.modal-gestion__opcion:hover {
+  border-color: var(--color-borde-suave);
+  color: var(--color-texto);
+}
+
+.modal-gestion__opcion[aria-selected='true'] {
+  border-color: var(--color-acento);
+  background: linear-gradient(
+    145deg,
+    rgb(71 38 25 / 0.75) 0%,
+    var(--color-input) 70%
+  );
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.modal-gestion__opcion:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.modal-gestion__opcion-icono.material-symbols-rounded {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  color: var(--color-texto-suave);
+}
+
+.modal-gestion__opcion[aria-selected='true'] .modal-gestion__opcion-icono {
+  color: var(--color-acento);
+}
+
+.modal-gestion__opcion-texto {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-gestion__descripcion strong {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .modal-gestion__opciones {
+    grid-template-columns: 1fr;
+  }
+}
