@@ -21,7 +21,7 @@
        HOJA DE ESTILOS
        Todos los estilos visuales están en este archivo externo.
   ─────────────────────────────────────────────────────────── -->
-  <link rel="stylesheet" href="estilos.css?v=20" />
+  <link rel="stylesheet" href="estilos.css?v=22" />
 </head>
 
 <body>
@@ -37,8 +37,9 @@
   </script>
 
   <!-- Modal: primer contenido (Paso 03)
-       Carrusel paso a paso para asignar y publicar el primer contenido.
-       Editá cada imagen/descripción del carrusel; las imágenes están en assets/primer-contenido-N.jpg. -->
+       Tiene dos variantes que se eligen arriba del modal:
+       1) "Ya tengo mi contenido creado" → carrusel con assets/primer-contenido-N.jpg
+       2) "Crear contenido con plantillas predefinidas" → carrusel con assets/plantillas-N.jpg -->
   <div class="modal-gestion" id="modal-primer-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-primer-contenido-titulo" hidden>
     <div class="modal-gestion__overlay" data-cerrar-modal tabindex="-1" aria-hidden="true"></div>
     <div class="modal-gestion__panel modal-gestion__panel--carrusel" role="document">
@@ -49,6 +50,22 @@
       </button>
       <p class="modal-gestion__etiqueta">PRIMER CONTENIDO</p>
       <h3 class="modal-gestion__titulo" id="modal-primer-contenido-titulo">Mostrá tu primer contenido</h3>
+      <p class="modal-gestion__descripcion">Elegí cómo querés empezar:</p>
+
+      <!-- Selector de variante: cada botón muestra su panel (data-opcion-panel) -->
+      <div class="modal-gestion__opciones" data-opciones role="tablist" aria-label="Cómo querés empezar">
+        <button type="button" class="modal-gestion__opcion" role="tab" id="opcion-contenido-listo" aria-selected="true" aria-controls="panel-contenido-listo" data-opcion-boton="panel-contenido-listo">
+          <span class="modal-gestion__opcion-icono material-symbols-rounded" aria-hidden="true">upload_file</span>
+          <span class="modal-gestion__opcion-texto">Ya tengo mi contenido creado y listo para subir</span>
+        </button>
+        <button type="button" class="modal-gestion__opcion" role="tab" id="opcion-plantillas" aria-selected="false" aria-controls="panel-plantillas" data-opcion-boton="panel-plantillas" tabindex="-1">
+          <span class="modal-gestion__opcion-icono material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+          <span class="modal-gestion__opcion-texto">Crear contenido con plantillas predefinidas</span>
+        </button>
+      </div>
+
+      <!-- ── Variante 1: ya tengo mi contenido creado ── -->
+      <div class="modal-gestion__opcion-panel" id="panel-contenido-listo" role="tabpanel" aria-labelledby="opcion-contenido-listo" data-opcion-panel>
       <div class="modal-gestion__intro">
         <p class="modal-gestion__descripcion">Seguí estos pasos para configurar tu contenido y mostrarlo en la pantalla de manera sencilla.</p>
         <p class="modal-gestion__descripcion-lista-item">Especificaciones técnicas</p>
@@ -112,6 +129,83 @@
         </div>
         <p class="modal-gestion__carrusel-contador" data-carrusel-contador aria-live="polite">1 / 8</p>
       </div>
+      </div><!-- /panel-contenido-listo -->
+
+      <!-- ── Variante 2: crear contenido con plantillas predefinidas ──
+           Imágenes en assets/plantillas-N.jpg -->
+      <div class="modal-gestion__opcion-panel" id="panel-plantillas" role="tabpanel" aria-labelledby="opcion-plantillas" data-opcion-panel hidden>
+      <div class="modal-gestion__intro">
+        <p class="modal-gestion__descripcion">¿Todavía no tenés tu contenido, o solo tenés fotos de tu producto? Con <strong>Crear contenido</strong> armás un video para tu pantalla en unos 5 minutos, sin programas de diseño: elegís una plantilla, cambiás los textos y la foto, le das movimiento y lo publicás.</p>
+        <p class="modal-gestion__descripcion-lista-item">Antes de empezar, tené a mano:</p>
+        <ul class="modal-gestion__descripcion-lista">
+          <li>Los datos de tu promoción: nombre del producto, una descripción corta y el precio.</li>
+          <li>Una foto de tu producto, si querés usar una propia. Si no tenés, la web trae fotos libres para usar, ordenadas por rubro.</li>
+          <li>Unos minutos para esperar: el video se arma en tu navegador, así que no cierres la pestaña hasta que termine.</li>
+        </ul>
+      </div>
+      <div class="modal-gestion__carrusel" data-carrusel aria-roledescription="carrusel">
+        <div class="modal-gestion__carrusel-viewport">
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-1.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-1.jpg" alt="" width="1400" height="600" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 1 de 8.</strong> Entrá a Banner Director con tu usuario. En la pantalla de Inicio, hacé clic en el botón <strong>Crear contenido</strong>, debajo del saludo.</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-2.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-2.jpg" alt="" width="1400" height="600" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 2 de 8.</strong> En "¿Cómo está la pantalla?", elegí según cómo está colocada tu pantalla: <strong>Horizontal</strong>, ancha y acostada (1), o <strong>Vertical</strong>, parada (2). Después hacé clic en <strong>Siguiente</strong> (3).</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-3.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-3.jpg" alt="" width="1400" height="600" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 3 de 8.</strong> Bajá con la rueda del mouse para ver todas las plantillas: hay de comidas, combos, 2x1, menú del día, ropa y más. Hacé clic en la que más te guste (1) y después en <strong>Siguiente</strong> (2). Los textos y la foto los cambiás en el paso que sigue.</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-4.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-4.jpg" alt="" width="1400" height="600" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 4 de 8.</strong> A la izquierda ves cómo va quedando. Para cambiar un texto, hacé clic en su campo, a la derecha (1), o directamente sobre el texto en la vista previa (2). Borrá el texto de ejemplo y escribí el tuyo: la vista previa se actualiza mientras escribís.</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-5.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-5.jpg" alt="" width="1400" height="600" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 5 de 8.</strong> Bajá en el panel de la derecha hasta Fotos. Para usar una foto libre: abrí la pestaña <strong>Fotos libres</strong> (1), elegí tu rubro (2) y hacé clic en la foto que quieras (3).</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-6.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-6.jpg" alt="" width="1400" height="600" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 5 de 8.</strong> Para usar una foto tuya: abrí la pestaña <strong>Mis archivos</strong> (1) y hacé clic en <strong>Subir una foto</strong> (2). Buscá la imagen en tu computadora y hacé clic en Abrir. Si no te gusta cómo quedó, hacé clic en <strong>Quitar foto</strong> (3) y elegí otra. Cuando esté lista, hacé clic en <strong>Siguiente</strong>.</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-7.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-7.jpg" alt="" width="1400" height="607" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 6 de 8.</strong> Elegí cómo se anima el video (1): por ejemplo, Fiesta suma confeti, Elegante tiene brillos dorados y Mínimo lo muestra sin efectos. La vista previa te muestra cada opción. Cuando decidas, hacé clic en <strong>Siguiente</strong> (2).</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-8.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-8.jpg" alt="" width="1400" height="607" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 7 de 8.</strong> Escribí un nombre fácil de reconocer para el video (1). En Carpeta dejá "Mis archivos", o elegí otra si tenés (2). Hacé clic en <strong>Generar video</strong> (3).<span class="modal-gestion__carrusel-nota"><strong>No cierres la pestaña</strong> mientras dice "Generando el video...": el video se arma en tu navegador y, si la cerrás, se corta.</span></figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-9.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-9.jpg" alt="" width="1400" height="607" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 7 de 8.</strong> Cuando aparece "¡Listo! El video está en tus archivos." (1), el video ya quedó guardado. Hacé clic en <strong>Publicarlo ahora</strong> (2). En la ventana "Publicar video", escribí un nombre para la presentación y hacé clic en <strong>Siguiente</strong>.</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-10.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-10.jpg" alt="" width="1228" height="826" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 8 de 8.</strong> En Equipos, marcá la casilla de la pantalla donde se va a ver (1) y hacé clic en <strong>Siguiente</strong> (2).<span class="modal-gestion__carrusel-nota"><strong>¿No aparece tu pantalla?</strong> Solo se muestran las pantallas con la misma forma que el video. Si tu pantalla es vertical y elegiste Horizontal en el Paso 2 (o al revés), creá el video de nuevo con la forma correcta.</span></figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-11.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-11.jpg" alt="" width="1228" height="826" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 8 de 8.</strong> En "¿Cuándo?", elegí <strong>Publicar ahora</strong> (1) y hacé clic en el botón <strong>Publicar ahora</strong>, abajo a la derecha (2). Si preferís publicarlo más tarde, elegí Dejarlo pendiente: queda guardado en el Centro de publicaciones.</figcaption>
+          </figure>
+          <figure class="modal-gestion__carrusel-slide" data-carrusel-slide hidden>
+            <a class="modal-gestion__carrusel-ampliar" href="assets/plantillas-12.jpg" target="_blank" rel="noopener" title="Ver imagen en tamaño completo"><img class="modal-gestion__carrusel-imagen" src="assets/plantillas-12.jpg" alt="" width="1228" height="826" loading="lazy" decoding="async" /></a>
+            <figcaption class="modal-gestion__carrusel-descripcion"><strong>Paso 8 de 8.</strong> ¡Listo! Cuando aparece "¡Publicado!" (1), hacé clic en <strong>Finalizar</strong> (2). Tu pantalla lo va a mostrar en unos minutos. El video queda guardado en tus archivos, así que después podés volver a usarlo en otras pantallas.<span class="modal-gestion__carrusel-nota"><strong>Consejo:</strong> antes de generar el video, revisá bien los textos y los precios en la vista previa.</span></figcaption>
+          </figure>
+        </div>
+        <div class="modal-gestion__carrusel-controles">
+          <button type="button" class="modal-gestion__carrusel-flecha" data-carrusel-prev aria-label="Imagen anterior">
+            <span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
+          </button>
+          <div class="modal-gestion__carrusel-indicadores" data-carrusel-indicadores role="tablist" aria-label="Elegir imagen"></div>
+          <button type="button" class="modal-gestion__carrusel-flecha" data-carrusel-next aria-label="Imagen siguiente">
+            <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+        <p class="modal-gestion__carrusel-contador" data-carrusel-contador aria-live="polite">1 / 12</p>
+      </div>
+      </div><!-- /panel-plantillas -->
     </div>
   </div>
 
@@ -641,7 +735,7 @@
        Se carga al final del body para no bloquear el renderizado
        del HTML.
   ─────────────────────────────────────────────────────────── -->
-  <script src="funcionalidades.js?v=9"></script>
+  <script src="funcionalidades.js?v=10"></script>
 
 </body>
 </html>

@@ -526,3 +526,56 @@
   }
 
 })();
+
+
+/* ────────────────────────────────────────────────────────────
+   OPCIONES DENTRO DE UN MODAL (pestañas)
+   Usado en "Mostrá tu primer contenido" para elegir entre
+   "Ya tengo mi contenido creado" y "Crear contenido con plantillas".
+   Cada botón data-opcion-boton="<id>" muestra el panel con ese id.
+   ──────────────────────────────────────────────────────────── */
+(function () {
+
+  document.querySelectorAll('[data-opciones]').forEach(function (grupo) {
+    const botones = Array.prototype.slice.call(grupo.querySelectorAll('[data-opcion-boton]'));
+
+    if (!botones.length) {
+      return;
+    }
+
+    function elegir(botonElegido, darFoco) {
+      botones.forEach(function (boton) {
+        const activo = boton === botonElegido;
+        const panel = document.getElementById(boton.getAttribute('data-opcion-boton'));
+        boton.setAttribute('aria-selected', activo ? 'true' : 'false');
+        boton.tabIndex = activo ? 0 : -1;
+        if (panel) {
+          panel.hidden = !activo;
+        }
+      });
+      if (darFoco) {
+        botonElegido.focus();
+      }
+    }
+
+    botones.forEach(function (boton, i) {
+      boton.addEventListener('click', function () {
+        elegir(boton, false);
+      });
+
+      boton.addEventListener('keydown', function (evento) {
+        let destino = null;
+        if (evento.key === 'ArrowRight' || evento.key === 'ArrowDown') {
+          destino = botones[(i + 1) % botones.length];
+        } else if (evento.key === 'ArrowLeft' || evento.key === 'ArrowUp') {
+          destino = botones[(i - 1 + botones.length) % botones.length];
+        }
+        if (destino) {
+          evento.preventDefault();
+          elegir(destino, true);
+        }
+      });
+    });
+  });
+
+})();
